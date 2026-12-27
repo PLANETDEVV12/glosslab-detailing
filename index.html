@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Glosslab Detailing - a fresh take on car care.">
+<title>Glosslab Detailing | Made to shine</title>
+<style>
+:root{--ink:#080e10;--panel:#101b1c;--text:#f4f8ed;--muted:#9daea6;--lime:#d7ff63;--line:#35443d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input{font:inherit}
+.wrap{width:min(1200px,90%);margin:auto}
+.nav{position:sticky;top:0;z-index:10;background:#080e10ee;border-bottom:1px solid #ffffff20;backdrop-filter:blur(15px)}
+.nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-.06em}.logo span{color:var(--lime)}.logo small{display:block;font-size:8px;letter-spacing:.3em;color:var(--muted)}
+.links{display:flex;align-items:center;gap:28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.links a:hover{color:var(--lime)}
+.pill{display:inline-block;background:var(--lime);color:#14200d;padding:16px 22px;border-radius:50px;font-size:11px;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+.pill:hover{transform:translateY(-3px);box-shadow:0 8px 25px #d7ff6340}
+.hero{overflow:hidden;background:radial-gradient(ellipse at 75% 50%,#223b28,#0b1513 45%,#080e10 76%)}
+.hero .wrap{min-height:620px;display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:20px;padding:80px 0}
+.eyebrow{color:var(--lime);font-size:11px;font-weight:bold;letter-spacing:.22em;text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:25px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+h1{font-size:clamp(68px,9vw,130px);letter-spacing:-.085em;line-height:.86;margin:28px 0;font-weight:900}h1 em{font-style:normal;color:var(--lime)}
+.lead{color:#b6c6bd;max-width:420px;line-height:1.7;font-size:17px;margin-bottom:32px}.ghost{margin-left:20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #65776c;padding-bottom:7px}
+.links .pill:hover{color:#14200d}
+.art{position:relative;min-height:400px;display:grid;place-items:center}
+.art:before{content:"";position:absolute;width:72%;aspect-ratio:1;border:1px solid #d7ff6333;border-radius:50%;box-shadow:0 0 80px #b7ff2422;animation:breath 5s ease-in-out infinite}
+.car{width:110%;position:relative;z-index:1;filter:drop-shadow(0 30px 22px #0009);animation:float 5s ease-in-out infinite}.shine{opacity:var(--shine,.6);transition:opacity .2s}
+.control{position:absolute;z-index:2;right:4%;bottom:3%;width:210px;background:#101b1bee;border:1px solid #ffffff33;padding:14px;border-radius:14px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.control input{width:100%;accent-color:var(--lime);margin-top:10px}
+.ticker{background:var(--lime);color:#14200d;overflow:hidden;padding:17px 0;font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.ticker div{white-space:nowrap;animation:marquee 22s linear infinite}
+.section{padding:100px 0}.section h2{font-size:clamp(42px,6vw,76px);line-height:.96;letter-spacing:-.065em;margin:18px 0 32px}.section p{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#152320,#0d1616);border-radius:20px;transition:.3s}
+.card:hover,.card[open]{transform:translateY(-5px);border-color:#a6d74c}.card summary{list-style:none;cursor:pointer;padding:30px;min-height:220px}.card summary::-webkit-details-marker{display:none}
+.card h3{font-size:25px;letter-spacing:-.04em;margin:60px 0 12px}.card small{color:var(--lime);letter-spacing:.14em;text-transform:uppercase}.card p{padding:0 30px 30px;margin:0}
+.contact{background:#d7ff63;color:#14200d;padding:70px;border-radius:26px}.contact p{color:#40542f}.contact .pill{background:#14200d;color:#d7ff63}.foot{padding:35px 0;color:var(--muted);font-size:12px}
+@keyframes float{50%{transform:translateY(-12px)}}@keyframes breath{50%{transform:scale(1.1);opacity:.5}}@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding:80px 0}.art{min-height:320px}.cards{grid-template-columns:1fr}.links a:not(.pill){display:none}.contact{padding:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.contact .eyebrow{color:#40542f}
+/* Cinematic reveal */
+.hero{position:relative;isolation:isolate;background:#080e10}
+.hero .wrap{position:relative;min-height:calc(100vh - 70px);display:flex;align-items:center;padding:100px 0}
+.hero .wrap>div:first-child{position:relative;z-index:3;max-width:510px}
+.hero .art{position:absolute;left:50%;top:0;bottom:0;width:100vw;min-height:0;transform:translateX(-50%);display:block;pointer-events:none}
+.art::before,.art::after{content:"";position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;animation:none}
+.art::before{background:linear-gradient(90deg,#080e10f5,#080e1088 60%,#080e1033),url('hero.jpg') center/cover;filter:grayscale(1) brightness(.58)}
+.art::after{background:linear-gradient(90deg,#080e10e8,#080e1066 60%,#080e1022),url('hero.jpg') center/cover;clip-path:inset(0 0 0 var(--wipe,40%))}
+.art .car{position:absolute;top:0;left:var(--wipe,40%);width:2px;height:100%;background:var(--lime);z-index:3;animation:none;filter:drop-shadow(0 0 9px #d7ff63)}
+.art .car *{visibility:hidden}
+.art .control{z-index:4;pointer-events:auto;bottom:30px;right:5vw;background:#080e10cc}
+@media(max-width:760px){.hero .wrap{min-height:85vh;padding:100px 0 160px}.art .control{bottom:25px}.hero .wrap>div:first-child{max-width:90%}}
+:root{--ink:#f3ebe0;--panel:#fffaf4;--text:#382d28;--muted:#6d625b;--lime:#b5ddec;--line:#d9c6b3}
+.nav{background:#f8f2e9f2;color:#382d28;border-color:#d9c6b3}.nav .logo small{color:#806f63}
+.hero{color:#fffaf3}.hero .lead{color:#e8dfd6}.hero .ghost{color:#fffaf3;border-color:#d9c6b3}
+.ticker{background:#b5dde9;color:#382d28}.contact{background:#d8c0aa;color:#382d28}.contact p{color:#624e42}
+.contact .pill{background:#b5dde9;color:#382d28}.hero .pill,.nav .pill{color:#382d28}
+.art .car{width:1px;background:#effaff;filter:none;box-shadow:0 0 0 1px #ffffff66;transition:left .12s ease-out}
+.art::after{transition:clip-path .12s ease-out}.art .control{background:#f8f2e9ed;color:#382d28;border:1px solid #fff;border-radius:18px}
+.control input{accent-color:#80b8cb}@media(prefers-reduced-motion:reduce){.art::after,.art .car{transition:none}}
+.card{background:#fffaf4;border-color:#d3bda9}.card:hover,.card[open]{border-color:#91bfd0}.card small,.section .eyebrow{color:#537d8b}
+.nav .logo span{color:#537d8b}</style></head><body>
+<header class="nav"><div class="wrap"><a class="logo" href="#">GLOSS<span>LAB</span><small>DETAILING</small></a><nav class="links"><a href="#services">Services</a><a class="pill" href="#contact">Get in touch &rarr;</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><div><div class="eyebrow">The art of a clean car</div><h1>Made to <em>shine.</em></h1>
+<p class="lead">A fresh take on car care. Clean lines, a glossy finish and the details that make every drive feel better.</p><a class="pill" href="#services">Explore services &rarr;</a><a class="ghost" href="#contact">Let's talk</a></div>
+<div class="art"><svg class="car" viewBox="0 0 700 350" role="img" aria-label="Illustration of a polished car">
+<defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#f3fff1"/><stop offset=".4" stop-color="#9eb6a3"/><stop offset=".7" stop-color="#3b544a"/><stop offset="1" stop-color="#162820"/></linearGradient></defs>
+<path d="M35 220 Q40 183 105 170 L200 154 Q252 95 348 90 L470 95 Q525 99 575 154 L633 171 Q668 182 670 216 L663 245 H39 Z" fill="url(#paint)" stroke="#b5cdb6" stroke-width="3"/>
+<path d="M220 151 Q267 106 350 104 L382 104 V151 Z M396 104 L469 108 Q517 111 552 151 H396 Z" fill="#142b2c" stroke="#8ba7a0" stroke-width="3"/>
+<g fill="#0a1213" stroke="#536b5f" stroke-width="8"><circle cx="145" cy="240" r="45"/><circle cx="555" cy="240" r="45"/></g>
+<g fill="#a5bcaa" stroke="#253d34" stroke-width="8"><circle cx="145" cy="240" r="23"/><circle cx="555" cy="240" r="23"/></g>
+<path class="shine" d="M75 196 Q280 158 603 182 M237 145 Q275 111 333 110" fill="none" stroke="#efffee" stroke-width="5" stroke-linecap="round"/>
+<path d="M39 215 L90 207 M620 190 L660 202" stroke="#d7ff63" stroke-width="8" stroke-linecap="round"/></svg>
+<label class="control">Turn up the shine<input type="range" min="0" max="1" step=".01" value=".6" oninput="this.closest('.art').style.setProperty('--shine',this.value)"></label></div></div></section>
+<div class="ticker" aria-hidden="true"><div>GLOSSLAB DETAILING &nbsp; &bull; &nbsp; MADE TO SHINE &nbsp; &bull; &nbsp; FRESH CAR ENERGY &nbsp; &bull; &nbsp; GLOSSLAB DETAILING &nbsp; &bull; &nbsp; MADE TO SHINE &nbsp; &bull; &nbsp;</div></div>
+<section class="section" id="services"><div class="wrap"><div class="eyebrow">Our services</div><h2>Care in every detail.</h2><p>Tap a card to explore.</p><div class="cards">
+<details class="card"><summary><small>01 / Outside</small><h3>Exterior refresh</h3><span>Explore &plus;</span></summary><p>A fresh, glossy look for the outside of your ride.</p></details>
+<details class="card"><summary><small>02 / Inside</small><h3>Interior care</h3><span>Explore &plus;</span></summary><p>Attention to the spaces you see and feel every day.</p></details>
+<details class="card"><summary><small>03 / Your ride</small><h3>The details</h3><span>Explore &plus;</span></summary><p>Every ride is different. Tell us what yours needs.</p></details>
+</div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="contact"><div class="eyebrow">Get in touch</div><h2>Ready to shine?</h2><p>Tell us about your ride and what it needs.</p>
+<p><a href="tel:685688366"><u>Call: 685688366</u></a><br><a href="mailto:YusufBirch2012@outlook.com"><u>Email: YusufBirch2012@outlook.com</u></a>.</p>
+</div></div></section></main><footer class="foot"><div class="wrap">GLOSSLAB DETAILING &nbsp; / &nbsp; MADE TO SHINE</div></footer><p class="wrap" style="font-size:11px;color:#9daea6">Illustrative photo: Tima Miroshnichenko / Pexels</p>
+<script>
+const art=document.querySelector('.art'), slider=art.querySelector('input');
+function reveal(v){art.style.setProperty('--wipe',(100-100*v)+'%');slider.value=v}
+let manual=false; slider.oninput=()=>{manual=true;reveal(+slider.value)};
+window.addEventListener('scroll',()=>{if(!manual)reveal(Math.min(1,.15+window.scrollY/300))},{passive:true});
+reveal(.15);
+art.querySelector('svg').setAttribute('aria-hidden','true');
+</script>
+</body></html>
